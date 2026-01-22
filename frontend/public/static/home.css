@@ -1,0 +1,48 @@
+#main {
+    height: 18vmin;
+    width: 55vmin;
+    padding: 10px;
+    border-radius: 15px;
+    border: 1px solid #e0e0e0;
+    background: linear-gradient(135deg, #6274ff 0%, #629cff 100%);
+    box-shadow: 0 8px 20px rgba(63, 14, 169, 0.379);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+#main > form {
+    margin: 10px 0px 10px 0px;
+    display: grid;
+    grid-template-columns: 1fr;
+    height: 60%;
+    grid-template-rows: 1fr 1fr;
+    place-items: center;
+}
+
+#main p {
+    font-size: 140%;
+    height: 40%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#main button,
+#main input {
+    font-size: 120%;
+}
+
+#main > * {
+    margin: 0px;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 98vh;
+    width: 98vw;
+    background: linear-gradient(135deg, #edf3fc 0%, #a5bce0 100%);
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/frontend/public/static/home.css">
+    <title>Document</title>
+</head>
+<body>
+    <div id="main">
+        <p>Введите URL для создания короткой ссылки</p>
+        <form action="" method="post">
+            <div>
+                <input type="text" placeholder="URL" name="url">
+                <button type="submit" name="button-go" value="1">Go</button>
+            </div>
+            <div>
+                <input type="text" placeholder="Alias" name="alias"
+                    {{ if .alias }} value="{{ .alias }}" {{ end }}>
+                <button type="submit" name="button-random" value="1">Random</button>
+            </div>
+        </form>
+    </div>
+    
+    {{ if eq .incorrect_alias "1" }}
+        <script>
+            alert("Алиас должен быть длиной не более 18 символов, а так же состоять только из больших или маленьких латинских букв!")
+        </script>
+    {{ end }}
+    {{ if eq .incorrect_url "1" }}
+        <script>
+            alert("Не найден сайт по такому URL!")
+        </script>
+    {{ end }}
+    {{ if eq .empty_alias "1" }}
+        <script>
+            alert("Алиас не может быть пустым!")
+        </script>
+    {{ end }}
+    {{ if eq .non_unique_alias "1" }}
+        <script>
+            alert("Такой алиас уже зарезервирован! Выберите другой!")
+        </script>
+    {{ end }}
+    {{ if ne .non_unique_url "" }}
+        <script>
+            alert("Такой URL уже записан под алиасом '{{ .non_unique_url }}'")
+        </script>
+    {{ end }}
+    {{ if eq .some_error "1" }}
+        <script>
+            alert("Ошибка.")
+        </script>
+    {{ end }}
+    {{ if eq .insertation_error "1" }}
+        <script>
+            alert("Ошибка вставки. Попробуйте еще раз.")
+        </script>
+    {{ end }}
+</body>
+</html>
